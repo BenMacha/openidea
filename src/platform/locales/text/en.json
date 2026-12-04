@@ -5750,5 +5750,11 @@
   "PHPStan configuration file": "PHPStan configuration file",
   "No SSH configurations, deployment servers or PHP settings were found in this project's .idea folder": "No SSH configurations, deployment servers or PHP settings were found in this project's .idea folder",
   "Project settings imported": "Project settings imported",
-  "SSH configurations for the tunnels:": "SSH configurations for the tunnels:"
+  "SSH configurations for the tunnels:": "SSH configurations for the tunnels:",
+  "Theme": "Theme",
+  "Sync with OS": "Sync with OS",
+  "Language": "Language",
+  "UI font": "UI font",
+  "UI font size": "UI font size",
+  "{tag} (no translation)": "{tag} (no translation)"
 }

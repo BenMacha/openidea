@@ -578,7 +578,11 @@ pub struct JetBrainsSettings {
 }
 
 const JETBRAINS_MARKER: &str = "IntelliJ IDEA Global Settings";
-const JETBRAINS_OPTIONS: [&str; 9] = [
+const JETBRAINS_OPTIONS: [&str; 12] = [
+    // Theme (Look and Feel), UI font, and the language of the interface.
+    "options/laf.xml",
+    "options/ui.lnf.xml",
+    "options/localization.xml",
     "options/editor-font.xml",
     "options/terminal-font.xml",
     "options/colors.scheme.xml",
@@ -1500,6 +1504,24 @@ mod tests {
     }
 
     #[cfg(unix)]
+    #[test]
+    fn reads_the_theme_ui_font_and_language_of_a_jetbrains_settings_folder() {
+        let tmp = tempfile::tempdir().unwrap();
+        let config = tmp.path().join("PhpStorm2026.2");
+        for name in ["laf.xml", "ui.lnf.xml", "localization.xml", "other.xml"] {
+            let path = config.join("options").join(name);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, "<application/>").unwrap();
+        }
+        let read = read_jetbrains_settings(&config).unwrap();
+        for name in ["options/laf.xml", "options/ui.lnf.xml", "options/localization.xml"] {
+            assert!(read.files.contains_key(name), "{name} not read");
+        }
+        // Listed, but not read: it also keeps licence and account state.
+        assert!(!read.files.contains_key("options/other.xml"));
+        assert!(read.entries.iter().any(|e| e == "options/other.xml"));
+    }
+
     #[test]
     fn jetbrains_folder_does_not_follow_symlinks() {
         use std::os::unix::fs::symlink;

@@ -16,7 +16,8 @@ import type {
 import { actionToggled, executeAction, getAction } from "@/platform/actions";
 import { customSchemes } from "@/platform/colorScheme";
 import { createFontProbeCanvas, fontsLoaded, monoFontFamily } from "@/platform/fonts";
-import { tx } from "@/platform/i18n";
+import { LOCALES, tx, type Locale } from "@/platform/i18n";
+import { BUILTIN_THEMES } from "@/platform/themes";
 import { importScheme, parseIcls } from "@/platform/icls";
 import { addIdeaKeymap, parseIdeaKeymap } from "@/platform/ideaKeymap";
 import { call, commands } from "@/platform/ipc";
@@ -28,6 +29,7 @@ import { loadRecent } from "@/features/welcome/recent";
 import { parseJetBrainsTemplates, type JetBrainsTemplateImport } from "@/features/templates/live/jetbrains";
 import { saveImportedTemplates } from "@/features/templates/live/store";
 import styles from "./app.module.css";
+import { planJetBrainsAppearance } from "./jetbrainsAppearance";
 import { parseJetBrainsInspections } from "./jetbrainsInspections";
 import { planIdeRemote } from "./jetbrainsRemoteImport";
 import {
@@ -383,6 +385,32 @@ export async function planJetBrainsImport(
 
   const general = options(bundle.files["options/ide.general.xml"], "GeneralSettings");
   add("general.confirmExit", bool(general.get("confirmExit")), tx("Confirm before exiting the IDE"));
+
+  const appearance = planJetBrainsAppearance(bundle.files);
+  plan.writes.push(...appearance.writes);
+  for (const row of appearance.rows) {
+    switch (row.label) {
+      case "Theme":
+        plan.rows.push({
+          label: tx("Theme"),
+          value: BUILTIN_THEMES.find((t) => t.id === row.value)?.label ?? row.value,
+        });
+        break;
+      case "Sync with OS":
+        plan.rows.push({ label: tx("Sync with OS"), value: onOff(row.value === "on") });
+        break;
+      case "Language":
+        plan.rows.push({ label: tx("Language"), value: LOCALES[row.value as Locale]?.name ?? row.value });
+        break;
+      case "UI font":
+        plan.rows.push({ label: tx("UI font"), value: row.value });
+        break;
+      case "UI font size":
+        plan.rows.push({ label: tx("UI font size"), value: row.value });
+        break;
+    }
+  }
+  for (const tag of appearance.skipped) plan.skipped.push(tx`${tag} (no translation)`);
 
   const templateFiles = Object.fromEntries(
     Object.entries(bundle.files).filter(([file]) => /^templates\/[^/]+\.xml$/.test(file)),

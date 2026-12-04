@@ -12648,5 +12648,6 @@
   "PHPStan configuration file": "PHPStan 配置文件",
   "No SSH configurations, deployment servers or PHP settings were found in this project's .idea folder": "在此项目的 .idea 文件夹中未找到 SSH 配置、部署服务器或 PHP 设置",
   "Project settings imported": "已导入项目设置",
-  "SSH configurations for the tunnels:": "隧道使用的 SSH 配置："
+  "SSH configurations for the tunnels:": "隧道使用的 SSH 配置：",
+  "{tag} (no translation)": "{tag}（无翻译）"
 }
