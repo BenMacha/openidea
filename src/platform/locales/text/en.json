@@ -5749,5 +5749,6 @@
   "PHP include paths": "PHP include paths",
   "PHPStan configuration file": "PHPStan configuration file",
   "No SSH configurations, deployment servers or PHP settings were found in this project's .idea folder": "No SSH configurations, deployment servers or PHP settings were found in this project's .idea folder",
-  "Project settings imported": "Project settings imported"
+  "Project settings imported": "Project settings imported",
+  "SSH configurations for the tunnels:": "SSH configurations for the tunnels:"
 }
