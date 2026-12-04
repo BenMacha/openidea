@@ -170,6 +170,7 @@ const GO_APPLICATION: &str = "GoApplicationRunConfiguration";
 const GO_TEST: &str = "GoTestRunConfiguration";
 const FLUTTER: &str = "FlutterRunConfigurationType";
 const DOCKER: &str = "docker-deploy";
+const PHPUNIT: &str = "PHPUnitRunConfigurationType";
 
 type Res<T> = Result<T, SkipReason>;
 
@@ -355,6 +356,7 @@ impl Cx<'_> {
             GO_TEST => self.go_config(name, c, true, &mut ignored)?,
             FLUTTER => self.flutter(name, c)?,
             DOCKER => self.dockerfile(name, c, &mut ignored)?,
+            PHPUNIT => self.phpunit(name, c, &mut ignored)?,
             COMPOUND => {
                 members = c.children_named("toRun").filter_map(|t| t.attr("name")).map(str::to_owned).collect();
                 config(name, "compound", String::new(), Vec::new(), None)
@@ -396,6 +398,65 @@ impl Cx<'_> {
         }
         // The resolved connection ID belongs to this machine, not to the shared project.
         self.machine_values.set(true);
+        Ok(rc)
+    }
+
+    /// A PHPUnit configuration (PhpStorm): the scope (configuration file, directory, class or
+    /// method), the alternative configuration file and the test runner options become the fields
+    /// of the PHPUnit type, which builds `vendor/bin/phpunit [options] [target]` from them.
+    fn phpunit(&self, name: &str, c: &El, ignored: &mut Vec<String>) -> Res<RunConfig> {
+        let runner = c.child("TestRunner").ok_or(SkipReason::NothingToRun)?;
+        let rel = |p: Option<String>| p.map(|p| path_from(self.root, p, self.root)).unwrap_or_default();
+        let mut target = String::new();
+        let mut filter = String::new();
+        match runner.attr("scope").unwrap_or("XML") {
+            "XML" => {}
+            "Directory" => target = rel(self.path(runner.attr("directory"))?),
+            "Class" => target = rel(self.path(runner.attr("file"))?),
+            "Method" => {
+                target = rel(self.path(runner.attr("file"))?);
+                let method = runner.attr("method").unwrap_or_default();
+                if method.is_empty() {
+                    return Err(SkipReason::NothingToRun);
+                }
+                // As PhpStorm runs one method: its name, alone or with a data set.
+                filter = format!("/::{}( .*)?$/", regex_escape(method));
+            }
+            other => return Err(SkipReason::UnsupportedType { type_: format!("{PHPUNIT} ({other})") }),
+        }
+        let configuration = if runner.attr("use_alternative_configuration_file") == Some("true") {
+            rel(self.path(runner.attr("configuration_file"))?)
+        } else {
+            String::new()
+        };
+        let options = self.text(runner.attr("test_runner_options"))?.unwrap_or_default();
+        let mut args = Vec::new();
+        if !configuration.is_empty() {
+            args.extend(["--configuration".to_owned(), configuration.clone()]);
+        }
+        if !filter.is_empty() {
+            args.extend(["--filter".to_owned(), filter.clone()]);
+        }
+        args.extend(self.words(Some(&options))?);
+        if !target.is_empty() {
+            args.push(target.clone());
+        }
+        let mut rc = config(name, "phpunit", "vendor/bin/phpunit".into(), args, Some("php-debug"));
+        rc.is_test = true;
+        rc.extras.params.extend([
+            ("command".into(), "vendor/bin/phpunit".into()),
+            ("target".into(), target),
+            ("configuration".into(), configuration),
+            ("filter".into(), filter),
+            ("options".into(), options),
+        ]);
+        if let Some(cmd) = c.child("CommandLine") {
+            let (_, cwd) = self.cwd(cmd.attr("workingDirectory"))?;
+            rc.cwd = cwd.map(Into::into);
+            if cmd.attr("interpreter_name").is_some() || cmd.attr("interpreterId").is_some() {
+                ignored.push("interpreter".into());
+            }
+        }
         Ok(rc)
     }
 

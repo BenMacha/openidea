@@ -12124,9 +12124,17 @@
   "Package {id} {version} is deprecated ({reasons})": "包 {id} {version} 已弃用（{reasons}）",
   "Audit NuGet Packages": "审计 NuGet 包",
   "Passwords and passphrases (asked on first connection)": "密码和密钥口令（首次连接时询问）",
-  "No SSH configurations or deployment servers were found in this project's .idea folder": "在此项目的 .idea 文件夹中未找到 SSH 配置或部署服务器",
   "Invalid files: {files}": "无效文件：{files}",
-  "Import SSH and Deployment from JetBrains Project": "从 JetBrains 项目导入 SSH 和部署",
-  "Import SSH and Deployment from JetBrains Project…": "从 JetBrains 项目导入 SSH 和部署…",
-  "SSH configurations and deployment servers imported": "已导入 SSH 配置和部署服务器"
+  "Import Data Sources from JetBrains Project": "从 JetBrains 项目导入数据源",
+  "Import Data Sources from JetBrains Project…": "从 JetBrains 项目导入数据源…",
+  "These data sources will be imported:": "将导入以下数据源：",
+  "Passwords stay in the JetBrains IDE; each is asked on first connection.": "密码保留在 JetBrains IDE 中；首次连接时会询问每个密码。",
+  "No data sources OpenIDEA can import were found in this project's .idea folder": "在此项目的 .idea 文件夹中未找到 OpenIDEA 可导入的数据源",
+  "Data sources imported": "已导入数据源",
+  "Import Project Settings from JetBrains": "从 JetBrains 导入项目设置",
+  "Import Project Settings from JetBrains…": "从 JetBrains 导入项目设置…",
+  "PHP include paths": "PHP 包含路径",
+  "PHPStan configuration file": "PHPStan 配置文件",
+  "No SSH configurations, deployment servers or PHP settings were found in this project's .idea folder": "在此项目的 .idea 文件夹中未找到 SSH 配置、部署服务器或 PHP 设置",
+  "Project settings imported": "已导入项目设置"
 }

@@ -5,6 +5,7 @@
  * SSH Configurations is global), deployment to the project layer (Deployment defaults to the project).
  */
 import { Fragment } from "react";
+import { executeAction } from "@/platform/actions";
 import { tx } from "@/platform/i18n";
 import { call, commands } from "@/platform/ipc";
 import { useProject } from "@/platform/project";
@@ -19,6 +20,7 @@ import {
   type JetBrainsRemoteFiles,
   type JetBrainsRemoteImport,
 } from "./jetbrainsRemote";
+import { parseJetBrainsPhp, planJetBrainsPhp } from "./jetbrainsPhp";
 
 export interface RemoteRows {
   writes: [key: string, value: unknown][];
@@ -95,11 +97,15 @@ function Summary({ rows, skipped }: Pick<RemoteRows, "rows" | "skipped">) {
   );
 }
 
-/** Reads the open project's `.idea/` SSH configurations, servers and deployment, asks, then writes them. */
-export async function importJetBrainsProjectDeployment() {
+/**
+ * Reads the open project's `.idea/` SSH configurations, servers, deployment and PHP settings, asks, writes
+ * them, then goes on with its data sources (Import Data Sources from JetBrains Project…).
+ */
+export async function importJetBrainsProject() {
   const { project, settings } = useProject.getState();
   if (!project) return;
-  const files = await readRemoteFiles(`${project.root.replace(/[\\/]+$/, "")}/.idea`);
+  const idea = `${project.root.replace(/[\\/]+$/, "")}/.idea`;
+  const [files, phpXml] = await Promise.all([readRemoteFiles(idea), readRemoteFiles(idea, ["php.xml"])]);
   const global = await commands.settingsGetGlobal().catch(() => ({}));
   const g = global as { ssh?: { configs?: unknown } };
   const current = {
@@ -108,32 +114,40 @@ export async function importJetBrainsProjectDeployment() {
   };
   const found = readJetBrainsRemote(files, current.ssh);
   const { rows, skipped, invalid } = remoteRows(found);
+  const php = parseJetBrainsPhp((phpXml as Record<string, string | undefined>)["php.xml"]);
+  if (php === null) invalid.push("php.xml");
+  if (php?.languageLevel) rows.push({ label: tx("PHP language level"), value: php.languageLevel });
+  if (php?.includePaths.length) rows.push({ label: tx("PHP include paths"), value: php.includePaths.join(", ") });
+  if (php?.phpstanConfig) rows.push({ label: tx("PHPStan configuration file"), value: php.phpstanConfig });
   if (!rows.length) {
-    const files = invalid.join(", ");
+    const names = invalid.join(", ");
     notifications().notify({
       level: "warning",
-      title: "No SSH configurations or deployment servers were found in this project's .idea folder",
-      body: invalid.length ? tx`Invalid files: ${files}` : undefined,
-      key: "app.deploymentImport",
+      title: "No SSH configurations, deployment servers or PHP settings were found in this project's .idea folder",
+      body: invalid.length ? tx`Invalid files: ${names}` : undefined,
+      key: "app.projectImport",
     });
+    void executeAction("db.importJetBrains");
     return;
   }
   const { button } = await ask({
-    title: tx("Import SSH and Deployment from JetBrains Project"),
+    title: tx("Import Project Settings from JetBrains"),
     body: <Summary rows={rows} skipped={[...skipped, ...invalid]} />,
     buttons: [{ id: "import", label: tx("Import"), primary: true }],
     width: 520,
   });
   if (button !== "import") return;
   let next = settings;
-  for (const [key, value] of planJetBrainsRemote(found, current))
+  const writes = [...planJetBrainsRemote(found, current), ...(php ? planJetBrainsPhp(php) : [])];
+  for (const [key, value] of writes)
     // oxlint-disable-next-line no-await-in-loop -- each write returns the settings stored once at the end
     next = await call(commands.settingsSet(key === "ssh.configs" ? "global" : "project", key, JSON.stringify(value)));
   useProject.setState({ settings: next });
   notifications().notify({
     level: "info",
-    title: "SSH configurations and deployment servers imported",
+    title: "Project settings imported",
     body: rows.map((r) => `${r.label}: ${r.value}`).join("\n"),
-    key: "app.deploymentImport",
+    key: "app.projectImport",
   });
+  void executeAction("db.importJetBrains");
 }
