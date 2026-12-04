@@ -39,6 +39,7 @@ import { installCellActions } from "./cellActions";
 import { installValueEditorActions } from "./valueEditorActions";
 import { registerResultTabActions } from "./resultTabActions";
 import { colorVar, supportsExplain } from "./model";
+import { importJetBrainsDataSources } from "./jetbrainsImportAction";
 import { SQL_LANGUAGE } from "./sqlLanguage";
 import { TABLE_KIND, tableTitle, type TableRef } from "./tableInput";
 import { DIAGRAM_KIND, diagramTitle } from "./erDiagram";
@@ -401,6 +402,15 @@ export function activate(): () => void {
           await editorService().openInput({ kind: "db-workspace", key }, { focus: true });
           if (arg === "configure" && current()) useDatabase.setState({ workspaceSettingsRequest: key });
         },
+      },
+      {
+        id: "db.importJetBrains",
+        title: "Import Data Sources from JetBrains Project…",
+        category: "Tools",
+        icon: "database",
+        keywords: ["phpstorm", "datagrip", "intellij", "dataSources.xml", "migrate", "connection"],
+        when: "projectOpen",
+        run: importJetBrainsDataSources,
       },
       {
         id: "db.newDataSource",

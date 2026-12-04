@@ -29,6 +29,7 @@ import { parseJetBrainsTemplates, type JetBrainsTemplateImport } from "@/feature
 import { saveImportedTemplates } from "@/features/templates/live/store";
 import styles from "./app.module.css";
 import { parseJetBrainsInspections } from "./jetbrainsInspections";
+import { planIdeRemote } from "./jetbrainsRemoteImport";
 import {
   planJetBrainsPlugins,
   suggestPlugins,
@@ -495,7 +496,16 @@ export function recentImportSummary({ imported, groups, missing }: JetBrainsRece
 /** Reads `path`, asks, then writes the mapped settings to the global layer. */
 export async function importJetBrainsSettings(path: string) {
   const bundle = await call(commands.settingsReadJetbrains(path));
-  const plan = await planJetBrainsImport(bundle, await commands.settingsGetGlobal());
+  const global = await commands.settingsGetGlobal();
+  const plan = await planJetBrainsImport(bundle, global);
+  // An IDE's settings folder keeps the SSH configurations and deployment servers visible to all projects.
+  const remote = await planIdeRemote(path, global).catch(() => null);
+  if (remote) {
+    plan.writes.push(...remote.writes);
+    plan.rows.push(...remote.rows);
+    plan.skipped.push(...remote.skipped);
+    plan.invalid.push(...remote.invalid);
+  }
   // An IDE's settings folder (not an exported archive) has its recent projects.
   const recent = await call(commands.recentImportJetbrains(path, true)).catch(() => null);
   const hasRecent = !!recent && (recent.imported > 0 || recent.groups > 0);

@@ -1333,3 +1333,50 @@ fn flutter_flavors_entry_points_arguments_and_envs() {
     assert_eq!(reason(&r, "Gone"), &SkipReason::MissingFile { file: "pubspec.yaml".into() });
     assert_eq!(reason(&r, "No entry"), &SkipReason::NothingToRun);
 }
+
+#[test]
+fn phpunit_scopes_become_the_phpunit_type_fields() {
+    let dir = tempfile::tempdir().unwrap();
+    let configs = r#"    <configuration name="Unit" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
+      <TestRunner configuration_file="$PROJECT_DIR$/phpunit.ci.xml" scope="XML" use_alternative_configuration_file="true" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Services" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
+      <TestRunner directory="$PROJECT_DIR$/tests/Service" scope="Directory" test_runner_options="--testdox" />
+      <method v="2" />
+    </configuration>
+    <configuration name="CarnetTest" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
+      <TestRunner class="App\\Tests\\CarnetTest" file="$PROJECT_DIR$/tests/CarnetTest.php" scope="Class" />
+      <method v="2" />
+    </configuration>
+    <configuration name="CarnetTest::testCreer" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
+      <TestRunner class="App\\Tests\\CarnetTest" file="$PROJECT_DIR$/tests/CarnetTest.php" method="testCreer" scope="Method" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Group" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
+      <TestRunner scope="Group" />
+      <method v="2" />
+    </configuration>"#;
+    write(dir.path(), ".idea/workspace.xml", &workspace(configs));
+    let r = import_from(dir.path(), &[]);
+
+    let unit = get(&r, "Unit");
+    assert_eq!(unit.kind, "phpunit");
+    assert!(unit.is_test);
+    assert_eq!(unit.debug_adapter.as_deref(), Some("php-debug"));
+    assert_eq!(unit.command, "vendor/bin/phpunit");
+    assert_eq!(unit.args, s(&["--configuration", "phpunit.ci.xml"]));
+    assert_eq!(unit.extras.params["configuration"], "phpunit.ci.xml");
+
+    let services = get(&r, "Services");
+    assert_eq!(services.args, s(&["--testdox", "tests/Service"]));
+    assert_eq!(services.extras.params["target"], "tests/Service");
+    assert_eq!(services.extras.params["options"], "--testdox");
+
+    assert_eq!(get(&r, "CarnetTest").args, s(&["tests/CarnetTest.php"]));
+    let method = get(&r, "CarnetTest::testCreer");
+    assert_eq!(method.args, s(&["--filter", "/::testCreer( .*)?$/", "tests/CarnetTest.php"]));
+    assert_eq!(method.extras.params["filter"], "/::testCreer( .*)?$/");
+
+    assert!(matches!(reason(&r, "Group"), SkipReason::UnsupportedType { .. }));
+}

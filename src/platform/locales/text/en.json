@@ -5732,5 +5732,22 @@
   "This build of {display} has expired and stops working soon. Update it to the latest release?": "This build of {display} has expired and stops working soon. Update it to the latest release?",
   "This build of {display} has expired and stops working soon. Install the latest release for the IDE? It is used instead of {path}.": "This build of {display} has expired and stops working soon. Install the latest release for the IDE? It is used instead of {path}.",
   "Query language server symbol definitions, types, references and outlines in trusted projects": "Query language server symbol definitions, types, references and outlines in trusted projects",
-  "Read stdout and stderr output from Run and Debug consoles in trusted projects": "Read stdout and stderr output from Run and Debug consoles in trusted projects"
+  "Read stdout and stderr output from Run and Debug consoles in trusted projects": "Read stdout and stderr output from Run and Debug consoles in trusted projects",
+  "SSH configurations": "SSH configurations",
+  "Deployment servers": "Deployment servers",
+  "Passwords and passphrases (asked on first connection)": "Passwords and passphrases (asked on first connection)",
+  "Invalid files: {files}": "Invalid files: {files}",
+  "Import Data Sources from JetBrains Project": "Import Data Sources from JetBrains Project",
+  "Import Data Sources from JetBrains Project…": "Import Data Sources from JetBrains Project…",
+  "These data sources will be imported:": "These data sources will be imported:",
+  "Passwords stay in the JetBrains IDE; each is asked on first connection.": "Passwords stay in the JetBrains IDE; each is asked on first connection.",
+  "No data sources OpenIDEA can import were found in this project's .idea folder": "No data sources OpenIDEA can import were found in this project's .idea folder",
+  "Data sources imported": "Data sources imported",
+  "Import Project Settings from JetBrains": "Import Project Settings from JetBrains",
+  "Import Project Settings from JetBrains…": "Import Project Settings from JetBrains…",
+  "PHP language level": "PHP language level",
+  "PHP include paths": "PHP include paths",
+  "PHPStan configuration file": "PHPStan configuration file",
+  "No SSH configurations, deployment servers or PHP settings were found in this project's .idea folder": "No SSH configurations, deployment servers or PHP settings were found in this project's .idea folder",
+  "Project settings imported": "Project settings imported"
 }

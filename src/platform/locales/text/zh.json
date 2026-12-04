@@ -12633,5 +12633,19 @@
   "This build of {display} has expired and stops working soon. Update it to the latest release?": "此版本的 {display} 已过期，很快将停止工作。要更新到最新版本吗？",
   "This build of {display} has expired and stops working soon. Install the latest release for the IDE? It is used instead of {path}.": "此版本的 {display} 已过期，很快将停止工作。要为 IDE 安装最新版本吗？安装后将代替 {path} 使用。",
   "Query language server symbol definitions, types, references and outlines in trusted projects": "在受信任的项目中查询语言服务器给出的符号定义、类型、引用和大纲",
-  "Read stdout and stderr output from Run and Debug consoles in trusted projects": "在受信任的项目中读取运行和调试控制台的标准输出和标准错误"
+  "Read stdout and stderr output from Run and Debug consoles in trusted projects": "在受信任的项目中读取运行和调试控制台的标准输出和标准错误",
+  "Passwords and passphrases (asked on first connection)": "密码和密钥口令（首次连接时询问）",
+  "Invalid files: {files}": "无效文件：{files}",
+  "Import Data Sources from JetBrains Project": "从 JetBrains 项目导入数据源",
+  "Import Data Sources from JetBrains Project…": "从 JetBrains 项目导入数据源…",
+  "These data sources will be imported:": "将导入以下数据源：",
+  "Passwords stay in the JetBrains IDE; each is asked on first connection.": "密码保留在 JetBrains IDE 中；首次连接时会询问每个密码。",
+  "No data sources OpenIDEA can import were found in this project's .idea folder": "在此项目的 .idea 文件夹中未找到 OpenIDEA 可导入的数据源",
+  "Data sources imported": "已导入数据源",
+  "Import Project Settings from JetBrains": "从 JetBrains 导入项目设置",
+  "Import Project Settings from JetBrains…": "从 JetBrains 导入项目设置…",
+  "PHP include paths": "PHP 包含路径",
+  "PHPStan configuration file": "PHPStan 配置文件",
+  "No SSH configurations, deployment servers or PHP settings were found in this project's .idea folder": "在此项目的 .idea 文件夹中未找到 SSH 配置、部署服务器或 PHP 设置",
+  "Project settings imported": "已导入项目设置"
 }
