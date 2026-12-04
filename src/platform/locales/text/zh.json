@@ -12122,5 +12122,11 @@
   "Package {id} {version} has a known {severity} severity vulnerability: {url}": "包 {id} {version} 存在已知的{severity}级漏洞：{url}",
   "Package {id} {version} is deprecated ({reasons}); use {alternative} instead": "包 {id} {version} 已弃用（{reasons}），请改用 {alternative}",
   "Package {id} {version} is deprecated ({reasons})": "包 {id} {version} 已弃用（{reasons}）",
-  "Audit NuGet Packages": "审计 NuGet 包"
+  "Audit NuGet Packages": "审计 NuGet 包",
+  "Passwords and passphrases (asked on first connection)": "密码和密钥口令（首次连接时询问）",
+  "No SSH configurations or deployment servers were found in this project's .idea folder": "在此项目的 .idea 文件夹中未找到 SSH 配置或部署服务器",
+  "Invalid files: {files}": "无效文件：{files}",
+  "Import SSH and Deployment from JetBrains Project": "从 JetBrains 项目导入 SSH 和部署",
+  "Import SSH and Deployment from JetBrains Project…": "从 JetBrains 项目导入 SSH 和部署…",
+  "SSH configurations and deployment servers imported": "已导入 SSH 配置和部署服务器"
 }

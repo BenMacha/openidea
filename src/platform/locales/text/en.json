@@ -5221,5 +5221,13 @@
   "Package {id} {version} has a known {severity} severity vulnerability: {url}": "Package {id} {version} has a known {severity} severity vulnerability: {url}",
   "Package {id} {version} is deprecated ({reasons}); use {alternative} instead": "Package {id} {version} is deprecated ({reasons}); use {alternative} instead",
   "Package {id} {version} is deprecated ({reasons})": "Package {id} {version} is deprecated ({reasons})",
-  "Audit NuGet Packages": "Audit NuGet Packages"
+  "Audit NuGet Packages": "Audit NuGet Packages",
+  "SSH configurations": "SSH configurations",
+  "Deployment servers": "Deployment servers",
+  "Passwords and passphrases (asked on first connection)": "Passwords and passphrases (asked on first connection)",
+  "No SSH configurations or deployment servers were found in this project's .idea folder": "No SSH configurations or deployment servers were found in this project's .idea folder",
+  "Invalid files: {files}": "Invalid files: {files}",
+  "Import SSH and Deployment from JetBrains Project": "Import SSH and Deployment from JetBrains Project",
+  "Import SSH and Deployment from JetBrains Project…": "Import SSH and Deployment from JetBrains Project…",
+  "SSH configurations and deployment servers imported": "SSH configurations and deployment servers imported"
 }

@@ -11,6 +11,7 @@ import { notifications, registerEditorBanner } from "@/workbench/contributions";
 import { pickItems, promptInput } from "@/workbench/inputDialogs";
 import { loadRecent } from "@/features/welcome/recent";
 import { importJetBrainsSettings, recentImportSummary } from "./jetbrainsSettings";
+import { importJetBrainsProjectDeployment } from "./jetbrainsRemoteImport";
 import { showNewProject } from "./NewProject";
 import { tx } from "@/platform/i18n";
 
@@ -255,6 +256,14 @@ export function projectActions(): Action[] {
       category: "File",
       keywords: ["intellij", "pycharm", "webstorm", "android studio", "migrate", "project groups"],
       run: desktop(importJetBrainsRecentProjects),
+    },
+    {
+      id: "file.importJetBrainsDeployment",
+      title: "Import SSH and Deployment from JetBrains Project…",
+      category: "File",
+      keywords: ["phpstorm", "intellij", "webstorm", "sftp", "ftp", "ssh", "deployment", "webServers", "migrate"],
+      when: "projectOpen",
+      run: desktop(importJetBrainsProjectDeployment),
     },
     {
       id: "file.togglePowerSave",
