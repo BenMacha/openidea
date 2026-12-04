@@ -299,6 +299,8 @@ pub fn spec(os: Os) -> Vec<Entry> {
                 act("file.importSettings", "Import Settings…"),
                 act("file.importJetBrainsSettings", "Import Settings from JetBrains IDE…"),
                 act("file.importJetBrainsRecentProjects", "Import Recent Projects from JetBrains IDE…"),
+                act("file.importJetBrainsProject", "Import Project Settings from JetBrains…"),
+                act("db.importJetBrains", "Import Data Sources from JetBrains Project…"),
                 act("file.syncSettings", "Sync Settings Now"),
             ],
         ),

@@ -495,6 +495,8 @@
   "menu.file.importSettings": "导入设置…",
   "menu.file.importJetBrainsSettings": "从 JetBrains IDE 导入设置…",
   "menu.file.importJetBrainsRecentProjects": "从 JetBrains IDE 导入最近项目…",
+  "menu.file.importJetBrainsProject": "从 JetBrains 导入项目设置…",
+  "menu.db.importJetBrains": "从 JetBrains 项目导入数据源…",
   "menu.file.syncSettings": "立即同步设置",
   "menu.file.togglePowerSave": "省电模式",
   "menu.macros": "宏",

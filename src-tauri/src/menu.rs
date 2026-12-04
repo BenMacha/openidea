@@ -1538,6 +1538,8 @@ mod tests {
                 "file.importSettings",
                 "file.importJetBrainsSettings",
                 "file.importJetBrainsRecentProjects",
+                "file.importJetBrainsProject",
+                "db.importJetBrains",
                 "file.syncSettings",
                 "file.togglePowerSave",
                 "macro.startRecording",
